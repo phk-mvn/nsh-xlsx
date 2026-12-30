@@ -1,0 +1,45 @@
+[package]
+name = "nsh-xlsx"
+version = "0.1.0"
+edition = "2024"
+description = "Complete XLSX/XLS/ODS toolkit for Native Shell (Rust & TSX) — fast reading, rich generation, workbook merging, and template editing"
+license = "MIT"
+keywords = ["xlsx", "excel", "nsh", "native-shell", "spreadsheet"]
+categories = ["encoding", "parser-implementations"]
+readme = "README.md"
+repository = "https://github.com/phk-mvn/nsh-xlsx"
+exclude = [
+    "examples/demo/target",
+    "examples/demo/.nsh",
+    "examples/demo/dist",
+    "examples/demo/nsh.lock",
+]
+
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+default = ["nsh", "full"]
+nsh = ["dep:nsh-core"]
+
+full = ["read", "write", "edit"]
+read = ["dep:calamine"]
+write = ["dep:rust_xlsxwriter"]
+edit = ["dep:umya-spreadsheet"]
+
+[dependencies]
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+nsh-core = { version = "0.11", optional = true }
+calamine = { version = "0.41", optional = true, features = ["dates"] }
+umya-spreadsheet = { version = "=4.0.0-beta.1", optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rust_xlsxwriter = { version = "0.107", optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rust_xlsxwriter = { version = "0.107", optional = true, features = ["wasm"] }
